@@ -5,6 +5,23 @@ CareFlow AI is an AI-powered workforce scheduling prototype
 designed to optimize hospital staffing, reduce administrative
 work, and assist managers with scheduling decisions.
 
+## Application Preview
+
+### Optimized Workforce Dashboard
+
+![CareFlow Dashboard](Dashboard.png)
+
+The dashboard displays complete weekly shift coverage
+across 12 simulated healthcare employees.
+
+### AI-Assisted Employee Replacement
+
+![AI Replacement](ai-replacement.png)
+
+The AI assistant recommends an eligible replacement,
+calculates projected working hours, and requires
+manager approval before updating the schedule.
+
 ## Project Highlights
 
 - 100% shift coverage in a 42-shift simulated schedule
