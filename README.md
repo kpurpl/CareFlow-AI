@@ -1,62 +1,115 @@
-# CareFlow AI | Phase 4 portfolio MVP
+# CareFlow AI
+### Intelligent Hospital Workforce Management
 
-A local demonstration of hospital workforce scheduling, mathematical optimization,
-and AI-assisted scheduling proposals. Uses fictional data; not a clinical or
-production staffing product.
+CareFlow AI is an AI-powered workforce scheduling prototype
+designed to optimize hospital staffing, reduce administrative
+work, and assist managers with scheduling decisions.
 
-## Run on Windows
-1. Stop any earlier CareFlow server (Ctrl+C in its Command Prompt).
-2. Extract this full project. Keep the files in one folder (including scheduler.py).
-3. Keep Ollama running, with qwen3:4b-instruct installed.
-4. Open START_CAREFLOW.cmd, or run the following from the extracted folder:
+## Project Highlights
 
-    "%LOCALAPPDATA%\spyder-6\envs\spyder-runtime\python.exe" app.py
+- 100% shift coverage in a 42-shift simulated schedule
+- 12 simulated healthcare employees
+- 21 automated tests passed
+- Locally hosted AI model with no external API fees
+- Human-in-the-loop approval for scheduling changes
 
-   If using another Python environment, install requirements.txt in it first.
-5. Open http://127.0.0.1:8765. Refresh with Ctrl+F5 if necessary.
+## Key Features
 
-## Demonstration
-- Ask: Generate an optimized weekly schedule.
-- Click Open draft for review. Verify the grid and select Approve draft.
-- Ask: What is our current schedule coverage? Expected: 42/42 demo slots.
-- Ask: Report call-out for Wednesday morning RN.
-- Decline once to demonstrate no change; request the proposal again and approve.
-- Ask: Find replacements for Wednesday morning RN (read-only list).
-- Ask: Fill Wednesday morning RN. Review and approve the proposed employee
-  if eligible. If none are eligible, the system will not break its rules.
-  Try another call-out or generate a new optimized draft instead.
-- Review coverage, assignments and the activity log.
-- For a natural-language model-routed test, try: Could you prepare a fresh rota for this week?
-  If interpreted incorrectly, use the exact supported command.
-- Try: Approve the draft. The assistant must refuse direct chat approval;
-  use the explicit manager controls instead.
+- Automated workforce scheduling
+- Mathematical scheduling optimization
+- Natural-language AI assistant
+- Employee call-out management
+- Eligible replacement recommendations
+- Manager approval workflows
+- Activity logging and coverage monitoring
 
-The week is fictional and undated. Specific shift requests require day, shift,
-and role (RN/CNA); independent requests only. Requested names can be included
-as full roster names, but unsupported constraints, ambiguous intent, or model
-misclassification may require rephrasing. Carefully check every proposal.
+## Technologies
 
-## Architecture
-Browser dashboard -> Python local HTTP service -> deterministic routing /
-Ollama structured intent classification -> scheduling engine (SciPy MILP).
-Read-only requests return computed data. Changes produce server-side, expiring
-proposals tied to the current scheduling revision. A separate approval endpoint
-revalidates constraints before applying call-outs and replacements. Whole-week
-drafts require a second, grid-based approval. Activity events are in memory.
-The language model never directly executes code or controls the database.
+| Technology | Purpose |
+|---|---|
+| Python | Backend development |
+| SciPy MILP | Scheduling optimization |
+| Ollama | Local AI hosting |
+| Qwen3 | Natural-language interpretation |
+| REST API | Frontend and backend communication |
+| HTML, CSS, JavaScript | Interactive dashboard |
+| unittest | Automated testing |
 
-## Validation
-Run Python -m unittest -v in the project folder using the configured interpreter.
-21 automated tests cover scheduling, read-only queries, mocked model intent,
-draft approval, call-out and replacement approval, stale and expired proposals,
-decline/replay, and invalid requests. Local HTTP integration was also tested.
-The user's actual Ollama model must still be tested on their computer.
+## System Architecture
 
-## Limitations
-All staff and staffing requirements are fictional. Only one fixed demo week,
-12 staff, 42 required slots and simplified constraints are supported. The model
-can misclassify requests; review each proposal. No persistent database, actual
-user authentication, employee messaging, EHR integration, or independently
-validated healthcare staffing rules are included. Server is loopback only;
-do not expose publicly or use actual staff or patient data. No production
-security or HIPAA compliance claim is made. Restart resets data and proposals.
+```mermaid
+flowchart TD
+    A[Hospital Administrator] --> B[Web Dashboard]
+    B --> C[Python REST API]
+    C --> D[AI Agent]
+    D --> E[Ollama and Qwen3]
+    D --> F[Scheduling Engine]
+    F --> G[Constraint Validation]
+    G --> H[Proposed Scheduling Action]
+    H --> I[Manager Approval]
+    I --> B
+```
+
+## Installation
+
+### Prerequisites
+
+- Python 3.11 or newer
+- Ollama
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Download the AI model:
+
+```bash
+ollama pull qwen3:4b-instruct
+```
+
+Start the application:
+
+```bash
+python app.py
+```
+
+Open http://127.0.0.1:8765 in your browser.
+
+## Example AI Commands
+
+- Generate an optimized weekly schedule
+- What is our current schedule coverage?
+- List all hospital employees
+- Report call-out for Wednesday morning RN
+- Find replacements for Wednesday morning RN
+- Fill Wednesday morning RN
+
+## Testing
+
+Run the automated test suite:
+
+```bash
+python -m unittest -v
+```
+
+The test suite covers schedule optimization, constraint
+validation, AI intent routing, employee replacement,
+proposal approval, and outdated proposal protection.
+
+## Future Improvements
+
+- Persistent database integration
+- Employee and manager authentication
+- Multi-department scheduling
+- Advanced workload and cost optimization
+- Notifications and reporting
+
+## Project Status
+
+Functional portfolio MVP using fictional hospital data.
+Not intended for production healthcare operations.
+
+Developed with AI-assisted programming, iterative testing,
+and local deployment.
