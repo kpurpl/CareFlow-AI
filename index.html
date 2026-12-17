@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CareFlow | Workforce planning</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#192e39;font:14px system-ui,Segoe UI,sans-serif}header{background:#173b49;color:white;padding:22px max(24px,calc((100% - 1320px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px}header b{font-size:24px;letter-spacing:-.8px}.sub{font-size:12px;color:#b5cfd5;margin-top:3px}.tag{background:#315664;border-radius:20px;padding:7px 12px;font-size:12px;white-space:nowrap}main{max-width:1320px;margin:auto;padding:30px 24px}h1{font-size:29px;margin:0 0 6px;letter-spacing:-.6px}h2{font-size:18px;margin:0 0 10px}p{margin:0;line-height:1.5;color:#59707c}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0}.toolbar .space{flex:1}button{font:600 13px system-ui;cursor:pointer;border:1px solid #c9d7db;border-radius:8px;background:white;color:#204550;padding:10px 14px}button:hover{filter:brightness(.96)}button:focus-visible{outline:3px solid #44a59c;outline-offset:2px}button.primary{background:#08796e;color:white;border-color:#08796e}button:disabled{opacity:.45;cursor:not-allowed}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.card,.panel{background:white;border:1px solid #dce5e9;border-radius:12px;padding:18px}.metric{font-size:27px;font-weight:700;margin:8px 0 2px;letter-spacing:-.5px}.muted{color:#5b7380;font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:16px}.tablewrap{overflow:auto;margin-top:14px}table{border-collapse:separate;border-spacing:4px;width:100%;min-width:630px}th{font-weight:600;color:#607884;text-align:left;padding:8px}td{padding:3px}.shift{display:block;min-height:34px;text-align:center;border:0;border-radius:5px;padding:7px 4px;width:100%;font-size:12px;font-weight:600}.Morning{background:#d9f0e8;color:#176a53}.Evening{background:#e0e9fb;color:#345993}.Night{background:#f0e5fa;color:#74499a}.open{background:#ffede4;color:#a14c2c}.role{font-size:11px;color:#72838a}.slotname{font-size:13px;font-weight:650}.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.legend span{padding:4px 7px;border-radius:4px;font-size:11px}.status{margin-bottom:14px;padding:12px 14px;background:#e5f4ef;border:1px solid #cce7de;border-radius:8px;color:#21614f;line-height:1.45}.status.warn{background:#fff0e3;border-color:#f0d4be;color:#88471f}.listitem{border-top:1px solid #e6ecee;padding:12px 0}.listitem:first-child{border-top:none}.listitem b{display:block;margin-bottom:5px}.candidate{display:flex;justify-content:space-between;gap:8px;align-items:center}.candidate button{white-space:nowrap;padding:7px 9px}.audit{margin-top:16px}.audit small{color:#81919a;font-size:11px}.sectiongap{margin-top:20px}.note{margin:22px 0 0;color:#6d818b;font-size:12px}.staffgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.staffcard{background:#f5f8f9;padding:10px;border-radius:7px}.staffcard b{display:block;margin-bottom:3px}.selected{outline:2px solid #08796e;outline-offset:1px}#err{color:#9c301f;font-weight:600;margin-bottom:8px}@media(max-width:900px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}@media(max-width:540px){main{padding:18px 12px}.staffgrid{grid-template-columns:repeat(2,1fr)}header{padding:16px}}
+
+.chatbox{margin-bottom:16px}.chat-history{min-height:120px;max-height:340px;overflow:auto;padding:6px 2px;display:flex;flex-direction:column;gap:10px;margin:12px 0}.bubble{padding:10px 12px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:95%;line-height:1.5;font-size:13px}.bubble.assistant{background:#edf4f5;align-self:flex-start}.bubble.user{background:#08796e;color:white;align-self:flex-end}.chat-form{display:flex;gap:7px}.chat-form input{min-width:0;flex:1;padding:11px;border:1px solid #c9d7db;border-radius:8px;font:inherit}.chat-form input:focus{outline:2px solid #44a59c}.chat-examples{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.chat-examples button{font-size:11px;padding:5px 8px}.chat-note{font-size:11px;margin-top:8px}
+.proposal-card{padding:11px;background:#fff;border:1px solid #b9d6cc;border-radius:9px;line-height:1.5;white-space:pre-wrap}.proposal-card strong{display:block;margin-bottom:6px;color:#1f5b4c}.proposal-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.proposal-actions button{font-size:12px;padding:7px 9px}.proposal-result{font-size:12px;margin-top:7px;color:#315c54}</style></head><body>
+<header><div><b>CareFlow</b><div class="sub">Workforce planning</div></div><span class="tag">Local demo · fictional data</span></header>
+<main><h1>Weekly staffing</h1><p>Medical unit · Monday–Sunday · Illustrative staffing rules</p>
+<div class="toolbar"><button class="primary" id="opt">Generate optimized draft</button><button id="approve" disabled>Approve draft</button><button id="reset">Reset demo</button><span class="space"></span><span id="mode" class="muted"></span></div>
+<div id="err" role="alert"></div><div id="metrics" class="cards"></div>
+<div id="notice" class="status" role="status"></div>
+<div class="layout"><div class="panel"><h2>Shift coverage</h2><p>Choose a shift to simulate a call-out or review replacements.</p>
+<div class="tablewrap"><table><thead><tr><th>Shift / role</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="legend"><span class="Morning">Morning 07–15</span><span class="Evening">Evening 15–23</span><span class="Night">Night 23–07</span><span class="open">Uncovered</span></div>
+<div class="sectiongap"><h2>Staff roster</h2><div class="staffgrid" id="staff"></div></div></div>
+<aside><section class="panel chatbox"><h2>CareFlow AI</h2><p>Ask about the schedule or propose a change.</p>
+<div id="chat-history" class="chat-history" role="log" aria-live="polite"><div class="bubble assistant">I can check coverage, look up assignments, propose drafts and suggest replacements. Changes require your approval.</div></div>
+<form id="chat-form" class="chat-form"><input id="chat-input" aria-label="Ask CareFlow" placeholder="Ask a staffing question…" maxlength="500" required><button class="primary" id="chat-send" type="submit">Send</button></form>
+<div class="chat-examples"><button type="button" data-prompt="What is our current schedule coverage?">Coverage</button><button type="button" data-prompt="List all hospital employees">Staff roster</button><button type="button" data-prompt="Who is assigned to Wednesday morning RN?">Check assignment</button><button type="button" data-prompt="Generate an optimized weekly schedule">Generate draft</button><button type="button" data-prompt="Report call-out for Wednesday morning RN">Report call-out</button></div>
+<p class="chat-note">Local AI · Manager approval required · Fictional data</p></section><div class="panel"><h2>Shift assistant</h2><div id="assistant"><p>Select an approved shift to report a call-out, or an open shift to find a replacement.</p></div></div><div class="panel audit"><h2>Activity log</h2><div id="audit"></div></div></aside></div>
+<p class="note">Demonstration only. Staffing ratios, qualifications, rest and hours are fictional constraints; do not use for actual hospital staffing. No patient information, external messages or real staff accounts.</p></main>
+<script>
+let state=null,selected=null,busy=false,selectionVersion=0;
+const $=id=>document.getElementById(id), days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], shifts=['Morning','Evening','Night'];
+async function request(url,data){const o=data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{};const r=await fetch(url,o);const v=await r.json();if(!r.ok)throw Error(v.error||'Request failed');return v}
+function human(pid){return state.staff.find(p=>p.id===pid)?.name||'Open'}
+function setBusy(value){busy=value;document.querySelectorAll('button').forEach(b=>b.disabled=value);if(!value){$('approve').disabled=!state?.proposed}}
+async function act(action,extra={}){if(busy)return;setBusy(true);$('err').textContent='';try{state=await request('/api/action',{action,...extra});if(action==='reset'||action==='optimize')selected=null;render()}catch(e){$('err').textContent=e.message}finally{setBusy(false)}}
+$('opt').onclick=()=>act('optimize');$('approve').onclick=()=>act('approve_schedule');$('reset').onclick=()=>act('reset');
+function tile(name,value,sub){return '<div class="card"><div class="muted">'+name+'</div><div class="metric">'+value+'</div><div class="muted">'+sub+'</div></div>'}
+function render(){const draft=state.proposed!==null, schedule=draft?state.proposed:state.schedule, covered=Object.keys(schedule).length, remaining=state.total-covered;
+$('mode').textContent=draft?'Viewing proposed schedule':'Viewing approved schedule';
+$('metrics').innerHTML=tile('Staff roster',state.staff.length,'6 RN · 6 CNA')+tile('Coverage',covered+'/'+state.total,'Required demo slots')+tile('Uncovered',remaining,'Requires attention')+tile('Scheduled hours',covered*8,'8-hour shifts');
+$('notice').className='status'+(remaining?' warn':'');$('notice').textContent=draft?'Draft ready for manager review. '+remaining+' uncovered shifts. Approval is required.':covered===0?'Generate a schedule to begin.':remaining?'Approved schedule has '+remaining+' uncovered shift(s). Select one to find eligible replacements.':'Approved schedule covers all demo slots.';
+$('rows').replaceChildren();for(const shift of shifts){for(const role of ['RN','CNA']){const tr=document.createElement('tr');const head=document.createElement('td');head.innerHTML='<div class="slotname">'+shift+'</div><div class="role">'+role+'</div>';tr.append(head);
+for(let d=0;d<7;d++){const sid=d+'-'+shift+'-'+role, pid=schedule[sid], td=document.createElement('td'),b=document.createElement('button');b.className='shift '+(pid?shift:'open')+(selected===sid?' selected':'');b.textContent=pid?human(pid):'Open';b.onclick=()=>{selected=sid;render()};td.append(b);tr.append(td)}$('rows').append(tr)}}
+$('staff').replaceChildren();for(const p of state.staff){const div=document.createElement('div');div.className='staffcard';const b=document.createElement('b');b.textContent=p.name;const detail=document.createElement('div');detail.className='muted';detail.textContent=p.role+' · '+Object.values(schedule).filter(x=>x===p.id).length*8+' h';div.append(b,detail);$('staff').append(div)}
+$('audit').replaceChildren();if(!state.audit.length)$('audit').textContent='No activity yet.';for(const a of state.audit){const el=document.createElement('div');el.className='listitem';const b=document.createElement('b');b.textContent=a.event;const t=document.createElement('small');t.textContent=a.time.replace('T',' ');el.append(b,t);$('audit').append(el)}
+renderAssistant();
+}
+async function renderAssistant(){const version=++selectionVersion;const a=$('assistant');a.replaceChildren();const add=(text,tag='p')=>{const el=document.createElement(tag);el.textContent=text;a.append(el);return el};if(state.proposed){add('Approve the draft before making call-out changes.');return;}if(!selected){add('Select an approved shift to report a call-out, or an open shift to find a replacement.');return;}
+const slot=state.slots.find(s=>s.id===selected),sid=selected;add(days[slot.day]+' · '+slot.shift+' · '+slot.role,'h2');
+if(state.schedule[sid]){add('Assigned: '+human(state.schedule[sid]));const b=add('Simulate staff call-out','button');b.style.marginTop='12px';b.onclick=()=>act('callout',{slot:sid});return;}
+add('Finding qualified candidates…');try{const options=await request('/api/replacements?slot='+encodeURIComponent(sid));if(version!==selectionVersion)return;a.lastChild.remove();if(!options.length){add('No eligible candidates under the current rules. Escalate to a manager.');return;}add('Ranked by preferred shift and projected weekly hours.');for(const p of options){let d=document.createElement('div');d.className='listitem candidate';let info=document.createElement('div'),n=document.createElement('b'),m=document.createElement('span');n.textContent=p.name;m.className='muted';m.textContent=p.hours+' projected hours · '+(p.preferred?'Preferred shift':'Other shift');info.append(n,m);let b=document.createElement('button');b.textContent='Approve';b.onclick=()=>act('replace',{slot:sid,person:p.id});d.append(info,b);a.append(d)}}catch(e){if(version===selectionVersion)add(e.message)}
+}
+let chatBusy=false;
+function showProposal(proposal){
+  const card=document.createElement('div');card.className='proposal-card';
+  const heading=document.createElement('strong');heading.textContent='Review proposed change';
+  const detail=document.createElement('div');detail.textContent=proposal.summary;
+  const controls=document.createElement('div');controls.className='proposal-actions';
+  const approve=document.createElement('button');approve.type='button';approve.className='primary';approve.textContent=proposal.kind==='draft'?'Open draft for review':'Approve change';
+  const reject=document.createElement('button');reject.type='button';reject.textContent='Decline';
+  const result=document.createElement('div');result.className='proposal-result';
+  controls.append(approve,reject);card.append(heading,detail,controls,result);$('chat-history').append(card);
+  async function decision(value){
+    if(busy||chatBusy||approve.disabled)return;
+    setBusy(true);
+    try{
+      const response=await request('/api/decision',{id:proposal.id,decision:value});
+      state=response.state;selected=null;render();result.textContent=response.message;
+    }catch(error){result.textContent=error.message;}
+    controls.remove();setBusy(false);
+    $('chat-history').scrollTop=$('chat-history').scrollHeight;
+  }
+  approve.onclick=()=>decision('approve');reject.onclick=()=>decision('decline');
+  $('chat-history').scrollTop=$('chat-history').scrollHeight;
+}
+
+function bubble(text,kind){const el=document.createElement('div');el.className='bubble '+kind;el.textContent=text;$('chat-history').append(el);$('chat-history').scrollTop=$('chat-history').scrollHeight;return el}
+$('chat-form').onsubmit=async e=>{e.preventDefault();if(chatBusy||busy)return;const q=$('chat-input').value.trim();if(!q)return;
+chatBusy=true;$('chat-send').disabled=true;$('chat-input').value='';bubble(q,'user');const waiting=bubble('Checking the approved schedule…','assistant');
+try{const result=await request('/api/chat',{question:q});waiting.textContent=result.answer;if(result.proposal)showProposal(result.proposal)}catch(err){waiting.textContent=err.message||'Unable to answer. Check Ollama.'}finally{chatBusy=false;$('chat-send').disabled=false;$('chat-history').scrollTop=$('chat-history').scrollHeight;$('chat-input').focus()}};
+document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{$('chat-input').value=b.dataset.prompt;$('chat-form').requestSubmit()});
+request('/api/state').then(s=>{state=s;render()}).catch(e=>$('err').textContent=e.message)
+</script></body></html>
